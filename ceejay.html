@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Green Thumb Co.</title>
+    <style>
+        /* CSS for visual presentation */
+
+        /* Required Background Image (1 point) */
+        #landing-page {
+            background-image: url('images/plant_background.jpg');
+            background-size: cover;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white; /* Ensure text is visible over the image */
+            padding: 20px;
+        }
+        .hidden {
+            display: none; /* Used to switch between pages */
+        }
+
+        /* Header Styling */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background-color: #f4f4f4;
+            border-bottom: 1px solid #ddd;
+        }
+        .nav-link {
+            cursor: pointer; /* Indicates clickability */
+            margin-left: 20px;
+            font-weight: bold;
+        }
+        #cart-icon-container {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+        #cart-count {
+            background-color: green;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 7px;
+            margin-left: 5px;
+            font-size: 0.8em;
+        }
+
+        /* Product Listing Styling */
+        #products-page h2 {
+            text-align: center;
+            margin-top: 30px;
+        }
+        .category-group {
+            margin-bottom: 40px;
+        }
+        .products-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+        .product-card {
+            border: 1px solid #ccc;
+            padding: 15px;
+            width: 300px;
+            text-align: center;
+        }
+        .product-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .product-card button:disabled {
+            background-color: #aaa;
+            cursor: not-allowed;
+        }
+
+        /* Shopping Cart Styling */
+        .cart-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #eee;
+            padding: 15px 0;
+        }
+        .item-details {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .item-details img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+        }
+        .quantity-controls button {
+            padding: 5px 10px;
+        }
+    </style>
+</head>
+<body>
+
+<header id="app-header">
+    <div>
+        <span style="font-size: 1.5em; font-weight: bold;">The Green Thumb Co.</span>
+    </div>
+    <nav>
+        <span class="nav-link" onclick="showPage('products-page')">Products</span>
+        <div id="cart-icon-container" class="nav-link" onclick="showPage('cart-page')">
+            🛒 Cart (<span id="cart-count">0</span>)
+        </div>
+    </nav>
+</header>
+<main>
+    <section id="landing-page">
+        <h1>The Green Thumb Co.</h1> <p style="max-width: 600px;">
+            We believe in bringing the serenity of nature indoors. The Green Thumb Co. offers a curated selection of healthy, unique houseplants perfect for any space. From low-light tolerant varieties to beautiful, sun-loving blooms, find your next green companion here.
+        </p>
+        <button onclick="showPage('products-page')" style="padding: 10px 20px; font-size: 1.2em; margin-top: 20px;">
+            Get Started
+        </button>
+    </section>
+    <section id="products-page" class="hidden">
+        <h2>Our Houseplants</h2>
+        
+        <div class="category-group">
+            <h3>Low-Light Lovers</h3>
+            <div class="products-grid">
+                <div class="product-card">
+                    <img src="images/snake_plant.jpg" alt="Snake Plant">
+                    <h4>Snake Plant</h4>
+                    <p>$19.99</p>
+                    <button class="add-to-cart-btn" data-id="1" data-name="Snake Plant" data-price="19.99">
+                        Add to Cart
+                    </button>
+                </div>
+                <div class="product-card">
+                    <img src="images/zz_plant.jpg" alt="ZZ Plant">
+                    <h4>ZZ Plant</h4>
+                    <p>$24.99</p>
+                    <button class="add-to-cart-btn" data-id="2" data-name="ZZ Plant" data-price="24.99">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="category-group">
+            <h3>Succulents & Cacti</h3>
+            <div class="products-grid">
+                <div class="product-card">
+                    <img src="images/aloe_vera.jpg" alt="Aloe Vera">
+                    <h4>Aloe Vera</h4>
+                    <p>$12.50</p>
+                    <button class="add-to-cart-btn" data-id="3" data-name="Aloe Vera" data-price="12.50">
+                        Add to Cart
+                    </button>
+                </div>
+                <div class="product-card">
+                    <img src="images/prickly_pear.jpg" alt="Prickly Pear Cactus">
+                    <h4>Prickly Pear Cactus</h4>
+                    <p>$18.00</p>
+                    <button class="add-to-cart-btn" data-id="4" data-name="Prickly Pear Cactus" data-price="18.00">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="category-group">
+            <h3>Flowering & Unique</h3>
+            <div class="products-grid">
+                <div class="product-card">
+                    <img src="images/peace_lily.jpg" alt="Peace Lily">
+                    <h4>Peace Lily</h4>
+                    <p>$29.99</p>
+                    <button class="add-to-cart-btn" data-id="5" data-name="Peace Lily" data-price="29.99">
+                        Add to Cart
+                    </button>
+                </div>
+                <div class="product-card">
+                    <img src="images/monstera.jpg" alt="Monstera Deliciosa">
+                    <h4>Monstera</h4>
+                    <p>$35.00</p>
+                    <button class="add-to-cart-btn" data-id="6" data-name="Monstera" data-price="35.00">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="cart-page" class="hidden">
+        <h2>Your Shopping Cart</h2>
+        
+        <div id="cart-summary">
+            <p>Total Items: <strong id="cart-total-quantity">0</strong></p>
+            <p>Subtotal: <strong id="cart-total-cost">$0.00</strong></p>
+        </div>
+
+        <div id="cart-items-container">
+            </div>
+        
+        <div style="margin-top: 30px; border-top: 1px solid #ddd; padding-top: 20px;">
+            <button onclick="alert('Coming Soon')" style="padding: 10px 20px; background-color: darkgreen; color: white;">
+                Proceed to Checkout
+            </button>
+            <button onclick="showPage('products-page')" style="padding: 10px 20px; margin-left: 10px;">
+                Continue Shopping
+            </button>
+        </div>
+    </section>
+    </main>
+
+<script src="app.js"></script>
+</body>
+</html>
